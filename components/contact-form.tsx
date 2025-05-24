@@ -1,8 +1,6 @@
 "use client"
 
-import type React from "react"
-
-import { useState } from "react"
+import React, { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -10,7 +8,7 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { useToast } from "@/hooks/use-toast"
-import { Loader2, FileSpreadsheet } from "lucide-react"
+import { Loader2 } from "lucide-react"
 
 interface FormData {
   firstName: string
@@ -22,7 +20,6 @@ interface FormData {
 }
 
 export function ContactForm() {
-  const [isSubmitting, setIsSubmitting] = useState(false)
   const [formData, setFormData] = useState<FormData>({
     firstName: "",
     lastName: "",
@@ -31,6 +28,10 @@ export function ContactForm() {
     service: "",
     message: "",
   })
+  const [errors, setErrors] = useState<Partial<Record<keyof FormData, string>>>({})
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [isSuccess, setIsSuccess] = useState(false)
+
   const { toast } = useToast()
 
   const services = [
@@ -44,36 +45,48 @@ export function ContactForm() {
     "Ongoing Maintenance & Support",
   ]
 
+  const validate = (): boolean => {
+    const newErrors: Partial<Record<keyof FormData, string>> = {}
+
+    if (!formData.firstName.trim()) newErrors.firstName = "First name is required."
+    if (!formData.lastName.trim()) newErrors.lastName = "Last name is required."
+    if (!formData.email.trim()) {
+      newErrors.email = "Email is required."
+    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
+      newErrors.email = "Please enter a valid email address."
+    }
+    if (formData.phone.trim() && !/^\+?\d{7,15}$/.test(formData.phone)) {
+      newErrors.phone = "Please enter a valid phone number."
+    }
+    if (!formData.message.trim()) newErrors.message = "Message cannot be empty."
+
+    setErrors(newErrors)
+    return Object.keys(newErrors).length === 0
+  }
+
   const handleInputChange = (field: keyof FormData, value: string) => {
-    setFormData((prev) => ({
-      ...prev,
-      [field]: value,
-    }))
+    setFormData((prev) => ({ ...prev, [field]: value }))
+    setErrors((prev) => ({ ...prev, [field]: undefined }))
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+
+    if (!validate()) return
+
     setIsSubmitting(true)
+    setIsSuccess(false)
 
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
       })
-
-      const result = await response.json()
+      const data = await response.json()
 
       if (response.ok) {
-        toast({
-          title: "Message Sent Successfully! 🎉",
-          description:
-            "Thank you for contacting Nexora LLP. Your details have been saved to our Google Sheets database. We'll get back to you within 24 hours.",
-        })
-
-        // Reset form
+        setIsSuccess(true)
         setFormData({
           firstName: "",
           lastName: "",
@@ -82,15 +95,19 @@ export function ContactForm() {
           service: "",
           message: "",
         })
+        toast({
+          title: "Message sent successfully!",
+          description:
+            "Thank you for contacting us. We will get back to you shortly.",
+        })
       } else {
-        throw new Error(result.error || "Failed to send message")
+        throw new Error(data.error || "Failed to send message")
       }
     } catch (error) {
-      console.error("Error submitting form:", error)
       toast({
-        title: "Error Sending Message",
+        title: "Error sending message",
         description:
-          "There was a problem sending your message. Please try again or contact us directly at nexorabysurat@gmail.com",
+          "Unable to send your message at this time. Please try again later or email us directly.",
         variant: "destructive",
       })
     } finally {
@@ -101,62 +118,87 @@ export function ContactForm() {
   return (
     <Card className="max-w-2xl mx-auto bg-card border-border shadow-xl">
       <CardHeader>
-        <CardTitle className="text-2xl text-foreground text-center flex items-center justify-center gap-2">
-          <FileSpreadsheet className="h-6 w-6 text-green-600" />
+        <CardTitle className="text-2xl text-foreground text-center">
           Send us a Message
         </CardTitle>
-        <p className="text-muted-foreground text-center">
-          Your information will be securely stored in our Google Sheets database
-        </p>
       </CardHeader>
+
       <CardContent>
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form onSubmit={handleSubmit} className="space-y-6" noValidate>
           <div className="grid md:grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <Label htmlFor="firstName" className="text-foreground">
-                First Name *
+            {/* First Name */}
+            <div>
+              <Label htmlFor="firstName" className="text-foreground font-semibold">
+                First Name <span className="text-red-600">*</span>
               </Label>
               <Input
                 id="firstName"
-                required
+                type="text"
                 value={formData.firstName}
                 onChange={(e) => handleInputChange("firstName", e.target.value)}
-                className="bg-background border-border text-foreground"
-                placeholder="John"
+                placeholder="First name"
+                aria-invalid={!!errors.firstName}
+                aria-describedby={errors.firstName ? "firstName-error" : undefined}
+                className={errors.firstName ? "border-red-500" : ""}
+                required
               />
+              {errors.firstName && (
+                <p id="firstName-error" className="text-red-600 text-sm mt-1">
+                  {errors.firstName}
+                </p>
+              )}
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="lastName" className="text-foreground">
-                Last Name *
+
+            {/* Last Name */}
+            <div>
+              <Label htmlFor="lastName" className="text-foreground font-semibold">
+                Last Name <span className="text-red-600">*</span>
               </Label>
               <Input
                 id="lastName"
-                required
+                type="text"
                 value={formData.lastName}
                 onChange={(e) => handleInputChange("lastName", e.target.value)}
-                className="bg-background border-border text-foreground"
-                placeholder="Doe"
+                placeholder="Last name"
+                aria-invalid={!!errors.lastName}
+                aria-describedby={errors.lastName ? "lastName-error" : undefined}
+                className={errors.lastName ? "border-red-500" : ""}
+                required
               />
+              {errors.lastName && (
+                <p id="lastName-error" className="text-red-600 text-sm mt-1">
+                  {errors.lastName}
+                </p>
+              )}
             </div>
           </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="email" className="text-foreground">
-              Email *
+          {/* Email */}
+          <div>
+            <Label htmlFor="email" className="text-foreground font-semibold">
+              Email <span className="text-red-600">*</span>
             </Label>
             <Input
               id="email"
               type="email"
-              required
               value={formData.email}
               onChange={(e) => handleInputChange("email", e.target.value)}
-              className="bg-background border-border text-foreground"
-              placeholder="john@example.com"
+              placeholder="Enter your email address"
+              aria-invalid={!!errors.email}
+              aria-describedby={errors.email ? "email-error" : undefined}
+              className={errors.email ? "border-red-500" : ""}
+              required
             />
+            {errors.email && (
+              <p id="email-error" className="text-red-600 text-sm mt-1">
+                {errors.email}
+              </p>
+            )}
           </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="phone" className="text-foreground">
+          {/* Phone */}
+          <div>
+            <Label htmlFor="phone" className="text-foreground font-semibold">
               Phone
             </Label>
             <Input
@@ -164,16 +206,28 @@ export function ContactForm() {
               type="tel"
               value={formData.phone}
               onChange={(e) => handleInputChange("phone", e.target.value)}
-              className="bg-background border-border text-foreground"
-              placeholder="+91 9876543210"
+              placeholder="contact number"
+              aria-invalid={!!errors.phone}
+              aria-describedby={errors.phone ? "phone-error" : undefined}
+              className={errors.phone ? "border-red-500" : ""}
             />
+            {errors.phone && (
+              <p id="phone-error" className="text-red-600 text-sm mt-1">
+                {errors.phone}
+              </p>
+            )}
           </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="service" className="text-foreground">
+          {/* Service */}
+          <div>
+            <Label htmlFor="service" className="text-foreground font-semibold">
               Service Interested In
             </Label>
-            <Select value={formData.service} onValueChange={(value) => handleInputChange("service", value)}>
+            <Select
+              value={formData.service}
+              onValueChange={(value) => handleInputChange("service", value)}
+              aria-label="Select the service you are interested in"
+            >
               <SelectTrigger className="bg-background border-border text-foreground">
                 <SelectValue placeholder="Select a service" />
               </SelectTrigger>
@@ -187,44 +241,55 @@ export function ContactForm() {
             </Select>
           </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="message" className="text-foreground">
-              Message *
+          {/* Message */}
+          <div>
+            <Label htmlFor="message" className="text-foreground font-semibold">
+              Message <span className="text-red-600">*</span>
             </Label>
             <Textarea
               id="message"
-              required
               value={formData.message}
               onChange={(e) => handleInputChange("message", e.target.value)}
-              className="bg-background border-border text-foreground min-h-[120px]"
-              placeholder="Tell us about your project requirements, timeline, and budget..."
+              placeholder="Please describe your project details, requirements, and timeline"
+              aria-invalid={!!errors.message}
+              aria-describedby={errors.message ? "message-error" : undefined}
+              className={errors.message ? "border-red-500 min-h-[140px]" : "min-h-[140px]"}
+              required
             />
+            {errors.message && (
+              <p id="message-error" className="text-red-600 text-sm mt-1">
+                {errors.message}
+              </p>
+            )}
           </div>
 
-          <div className="bg-green-50 dark:bg-green-950/30 p-4 rounded-lg border border-green-200 dark:border-green-800">
-            <p className="text-sm text-green-700 dark:text-green-300 flex items-center gap-2">
-              <FileSpreadsheet className="h-4 w-4" />📊 Your information will be automatically saved to our Google
-              Sheets database for quick follow-up. We typically respond within 2-4 hours during business hours.
-            </p>
-          </div>
-
+          {/* Submit Button */}
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white"
+            className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white flex justify-center items-center gap-2"
+            aria-live="polite"
+            aria-busy={isSubmitting}
           >
             {isSubmitting ? (
               <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                Sending to Google Sheets...
+                <Loader2 className="animate-spin h-5 w-5" />
+                Sending...
               </>
             ) : (
-              <>
-                <FileSpreadsheet className="mr-2 h-4 w-4" />
-                Send Message to Google Sheets
-              </>
+              "Send Message"
             )}
           </Button>
+
+          {/* Success message */}
+          {isSuccess && (
+            <p
+              role="alert"
+              className="mt-4 text-center text-green-600 font-semibold"
+            >
+              Thank you! Your message has been sent successfully.
+            </p>
+          )}
         </form>
       </CardContent>
     </Card>
