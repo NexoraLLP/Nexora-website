@@ -11,11 +11,11 @@ export default function AboutPage() {
       <Navigation />
 
       {/* Hero Section */}
-      <section className="pt-32 pb-20">
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-blue-950/20 dark:to-indigo-950/20" />
-        <div className="container mx-auto px-4 relative">
-          <div className="text-center mb-16">
-            <Badge className="bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300 border-blue-200 dark:border-blue-800 mb-4">
+      <section className="pt-32 pb-20 relative">
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-blue-950/20 dark:to-indigo-950/20 -z-10" />
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="text-center mb-16 max-w-4xl mx-auto">
+            <Badge className="bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300 border-blue-200 dark:border-blue-800 mb-4 inline-block">
               About Nexora LLP
             </Badge>
             <h1 className="text-5xl font-bold text-foreground mb-6">
@@ -24,22 +24,21 @@ export default function AboutPage() {
                 Digital Future
               </span>
             </h1>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+            <p className="text-xl text-muted-foreground leading-relaxed">
               Founded with a vision to transform businesses through technology, Nexora LLP has been at the forefront of
               digital innovation in Surat and beyond.
             </p>
           </div>
         </div>
       </section>
-<br />
-<br />
+
       {/* Our Story Section */}
       <section className="py-20">
         <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
               <h2 className="text-4xl font-bold text-foreground mb-6">Our Story</h2>
-              <div className="space-y-4 text-muted-foreground">
+              <div className="space-y-6 text-muted-foreground max-w-xl">
                 <p>
                   Nexora LLP was born from a simple yet powerful idea: to bridge the gap between innovative technology
                   and practical business solutions. Based in the vibrant city of Surat, we've grown from a small team of
@@ -60,21 +59,21 @@ export default function AboutPage() {
               <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-3xl blur-3xl opacity-30" />
               <Card className="relative bg-secondary/50 border-blue-500/30 backdrop-blur-sm">
                 <CardContent className="p-8">
-                  <div className="grid grid-cols-2 gap-6">
-                    <div className="text-center">
-                      <div className="text-3xl font-bold text-foreground">2019</div>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
+                    <div>
+                      <div className="text-3xl font-bold text-foreground">2024</div>
                       <div className="text-muted-foreground">Founded</div>
                     </div>
-                    <div className="text-center">
-                      <div className="text-3xl font-bold text-foreground">100+</div>
+                    <div>
+                      <div className="text-3xl font-bold text-foreground">10+</div>
                       <div className="text-muted-foreground">Projects</div>
                     </div>
-                    <div className="text-center">
-                      <div className="text-3xl font-bold text-foreground">50+</div>
+                    <div>
+                      <div className="text-3xl font-bold text-foreground">5+</div>
                       <div className="text-muted-foreground">Clients</div>
                     </div>
-                    <div className="text-center">
-                      <div className="text-3xl font-bold text-foreground">10+</div>
+                    <div>
+                      <div className="text-3xl font-bold text-foreground">5+</div>
                       <div className="text-muted-foreground">Team Members</div>
                     </div>
                   </div>
@@ -88,11 +87,11 @@ export default function AboutPage() {
       {/* Values Section */}
       <section className="py-20 bg-secondary/30">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
+          <div className="text-center mb-16 max-w-3xl mx-auto">
             <h2 className="text-4xl font-bold text-foreground mb-4">Our Values</h2>
             <p className="text-muted-foreground text-lg">The principles that guide everything we do</p>
           </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
             {[
               {
                 icon: Target,
@@ -130,21 +129,10 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Team Section */}
-      {/* <section className="py-20">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-foreground mb-4">Our Team</h2>
-            <p className="text-muted-foreground text-lg">Meet the talented individuals behind Nexora LLP</p>
-          </div>
-         
-        </div>
-      </section> */}
-
       {/* Contact Section */}
       <section className="py-20">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
+          <div className="text-center mb-16 max-w-3xl mx-auto">
             <h2 className="text-4xl font-bold text-foreground mb-4">Let's Work Together</h2>
             <p className="text-muted-foreground text-lg">Ready to start your next project? Get in touch with us!</p>
           </div>

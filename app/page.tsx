@@ -140,7 +140,7 @@ export default function HomePage() {
               <h2 className="text-4xl font-bold text-foreground mb-6">Why Choose Nexora LLP?</h2>
               <div className="space-y-6">
                 {[
-                  "Expert team with 5+ years of experience",
+                  "Expert team with 1+ years of experience",
                   "Cutting-edge technology stack",
                   "24/7 customer support",
                   "Agile development methodology",
