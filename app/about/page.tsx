@@ -31,7 +31,8 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-
+<br />
+<br />
       {/* Our Story Section */}
       <section className="py-20">
         <div className="container mx-auto px-4">
@@ -130,48 +131,15 @@ export default function AboutPage() {
       </section>
 
       {/* Team Section */}
-      <section className="py-20">
+      {/* <section className="py-20">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-foreground mb-4">Our Team</h2>
             <p className="text-muted-foreground text-lg">Meet the talented individuals behind Nexora LLP</p>
           </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[
-              {
-                name: "Rajesh Patel",
-                role: "Founder & CEO",
-                image: "/placeholder.svg?height=300&width=300&query=professional indian male ceo",
-              },
-              {
-                name: "Priya Sharma",
-                role: "Lead Developer",
-                image: "/placeholder.svg?height=300&width=300&query=professional indian female developer",
-              },
-              {
-                name: "Amit Kumar",
-                role: "UI/UX Designer",
-                image: "/placeholder.svg?height=300&width=300&query=professional indian male designer",
-              },
-            ].map((member, index) => (
-              <Card
-                key={index}
-                className="bg-secondary/50 border-blue-500/30 hover:border-blue-500/50 transition-all duration-300 group"
-              >
-                <CardContent className="p-6 text-center">
-                  <img
-                    src={member.image || "/placeholder.svg"}
-                    alt={member.name}
-                    className="w-24 h-24 rounded-full mx-auto mb-4 object-cover"
-                  />
-                  <h3 className="text-xl font-semibold text-foreground mb-1">{member.name}</h3>
-                  <p className="text-blue-400">{member.role}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+         
         </div>
-      </section>
+      </section> */}
 
       {/* Contact Section */}
       <section className="py-20">
