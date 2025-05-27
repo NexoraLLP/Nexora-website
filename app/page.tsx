@@ -237,6 +237,7 @@ export default function HomePage() {
                 Ready to start your next project? Contact us today!
               </p>
             </header>
+            
             <ContactForm />
           </div>
         </section>
