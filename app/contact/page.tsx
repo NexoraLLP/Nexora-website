@@ -18,7 +18,19 @@ export default function ContactPage() {
           content="Get in touch with Nexora LLP for custom software development, web & mobile apps, AI solutions, and more. Based in Surat, Gujarat."
         />
         <meta name="keywords" content="Contact, Nexora LLP, Software Solutions, Surat, Gujarat, Custom Software, Mobile App Development" />
+        <meta name="author" content="Nexora LLP" />
+        <meta name="robots" content="index, follow" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Contact Nexora LLP | Software Solutions in Surat, Gujarat" />
+        <meta property="og:description" content="Contact Nexora LLP for software development, mobile apps, AI solutions, and more. We're based in Surat, Gujarat." />
+        <meta property="og:url" content="https://www.nexorallp.com/contact" />
+        <meta property="og:image" content="https://www.nexorallp.com/og-image.jpg" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Contact Nexora LLP | Software Solutions in Surat, Gujarat" />
+        <meta name="twitter:description" content="Get in touch with Nexora LLP for cutting-edge digital solutions including custom software, web & mobile apps, AI solutions, and more." />
+        <meta name="twitter:image" content="https://www.nexorallp.com/og-image.jpg" />
         <link rel="canonical" href="https://www.nexorallp.com/contact" />
+        <link rel="icon" href="/favicon.ico" />
       </Head>
 
       <div className="min-h-screen bg-background text-gray-900 dark:text-gray-100">

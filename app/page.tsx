@@ -68,9 +68,21 @@ export default function HomePage() {
           name="description"
           content="Nexora LLP offers website development, mobile applications, software solutions, and IT consulting in Surat, Gujarat. Transform your ideas into digital reality."
         />
-        <meta name="keywords" content="Software Development, Website Development, Mobile Apps, IT Consulting, Nexora LLP, Surat" />
+        <meta name="keywords" content="Software Development, Website Development, Mobile Apps, IT Consulting, Nexora LLP, Surat, Digital Solutions" />
+        <meta name="author" content="Nexora LLP" />
+        <meta name="robots" content="index, follow" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Nexora LLP | Leading Software Solutions in Surat, Gujarat" />
+        <meta property="og:description" content="Transform your ideas into digital reality with Nexora LLP. We specialize in website development, mobile apps, and software solutions in Surat, Gujarat." />
+        <meta property="og:url" content="https://www.nexorallp.com/" />
+        <meta property="og:image" content="https://www.nexorallp.com/og-image.jpg" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Nexora LLP | Leading Software Solutions in Surat, Gujarat" />
+        <meta name="twitter:description" content="Transform your ideas into digital reality with Nexora LLP. We specialize in website development, mobile apps, and software solutions." />
+        <meta name="twitter:image" content="https://www.nexorallp.com/og-image.jpg" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="canonical" href="https://www.nexorallp.com/" />
+        <link rel="icon" href="/favicon.ico" />
       </Head>
 
       <div className="min-h-screen bg-background text-gray-900 dark:text-gray-100">
@@ -146,7 +158,7 @@ export default function HomePage() {
             <div className="text-center mb-16 max-w-3xl mx-auto">
               <h2 className="text-4xl font-bold mb-4">Our Services</h2>
               <p className="text-muted-foreground text-lg">
-                We offer comprehensive digital solutions to help your business thrive in the modern world
+                We offer comprehensive digital solutions to help your business thrive in the modern world.
               </p>
             </div>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">

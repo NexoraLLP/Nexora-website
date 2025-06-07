@@ -21,7 +21,19 @@ export default function AboutPage() {
           name="keywords"
           content="About Nexora LLP, Software Company Surat, Digital Innovation, Software Development, AI Solutions, Nexora Team"
         />
+        <meta name="author" content="Nexora LLP" />
+        <meta name="robots" content="index, follow" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="About Nexora LLP | Digital Innovation in Surat, Gujarat" />
+        <meta property="og:description" content="Learn about Nexora LLP, a company dedicated to digital innovation and transformation. Specializing in software development and AI solutions in Surat." />
+        <meta property="og:url" content="https://www.nexorallp.com/about" />
+        <meta property="og:image" content="https://www.nexorallp.com/og-image.jpg" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="About Nexora LLP | Digital Innovation in Surat, Gujarat" />
+        <meta name="twitter:description" content="Discover Nexora LLP's journey in driving digital transformation. Specializing in software development, AI, and more from Surat." />
+        <meta name="twitter:image" content="https://www.nexorallp.com/og-image.jpg" />
         <link rel="canonical" href="https://www.nexorallp.com/about" />
+        <link rel="icon" href="/favicon.ico" />
       </Head>
 
       <div className="min-h-screen bg-background text-gray-900 dark:text-gray-100">
@@ -103,7 +115,7 @@ export default function AboutPage() {
               <p className="text-muted-foreground text-lg">The principles that guide everything we do</p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto px-4 sm:px-0">
-              {[
+              {[ 
                 {
                   icon: Target,
                   title: "Excellence",

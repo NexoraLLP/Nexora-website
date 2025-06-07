@@ -262,41 +262,6 @@ export default function ServicesPage() {
                 </Card>
               ))}
             </div>
-
-            <div className="grid lg:grid-cols-2 gap-12 items-center px-4 sm:px-0">
-              <div>
-                <h3 className="text-3xl font-bold text-foreground mb-6">Why Choose Our Services?</h3>
-                <div className="space-y-6">
-                  {[
-                    "Expert team with 1+ years of experience",
-                    "Cutting-edge technology stack",
-                    "24/7 customer support",
-                    "Agile development methodology",
-                    "Competitive pricing",
-                    "On-time project delivery",
-                  ].map((point, index) => (
-                    <div key={index} className="flex items-center space-x-3">
-                      <ArrowRight className="h-5 w-5 text-blue-600 dark:text-blue-400" />
-                      <span className="text-muted-foreground">{point}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div className="space-y-6">
-                <Card className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-950/30 dark:to-indigo-950/30 border-blue-200 dark:border-blue-800">
-                  <CardContent className="p-6">
-                    <h4 className="text-xl font-semibold text-foreground mb-2">Quality Assurance</h4>
-                    <p className="text-muted-foreground">Rigorous testing and quality control processes</p>
-                  </CardContent>
-                </Card>
-                <Card className="bg-gradient-to-r from-indigo-50 to-blue-50 dark:from-indigo-950/30 dark:to-blue-950/30 border-indigo-200 dark:border-indigo-800">
-                  <CardContent className="p-6">
-                    <h4 className="text-xl font-semibold text-foreground mb-2">Scalable Solutions</h4>
-                    <p className="text-muted-foreground">Built to grow with your business needs</p>
-                  </CardContent>
-                </Card>
-              </div>
-            </div>
           </div>
         </section>
 

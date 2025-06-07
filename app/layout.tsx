@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: "Nexora LLP - Website Development & Software Solutions in Surat",
   description:
     "Leading website development and software company in Surat. We create innovative digital solutions for businesses worldwide.",
-    generator: 'v0.dev'
+    generator: 'Nexora LLP'
 }
 
 export default function RootLayout({
