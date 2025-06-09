@@ -68,18 +68,7 @@ export default function ServicesPage() {
     { step: "04", title: "Delivery", description: "We deploy and provide ongoing support" },
   ]
 
-  const founders = [
-    {
-      name: "Dhruv Chothani",
-      role: "Founder & CEO",
-      image: "https://media.licdn.com/dms/image/v2/D4D03AQGezqhwfsLYtQ/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1712565261271?e=2147483647&v=beta&t=iV_xKypPksfXKdRqUqiBcELUtpHmbjQ-uefn28V0knY",
-    },
-    {
-      name: "Daksh Rakholiya",
-      role: "Founder & CEO",
-      image: "https://media.licdn.com/dms/image/v2/D4D03AQEC-dlQkW0fCQ/profile-displayphoto-shrink_200_200/B4DZXGmQ3RG8AY-/0/1742793695737?e=2147483647&v=beta&t=0sI242s7cZnxcbikfwT69bmcPNzn__f6nbFzm3iGUUc",
-    },
-  ]
+
 
   const technologies = [
     "React",
@@ -233,37 +222,7 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        {/* Team Section */}
-        <section className="py-20">
-          <div className="container mx-auto px-6">
-            <div className="text-center mb-16 max-w-3xl mx-auto px-4 sm:px-0">
-              <h2 className="text-4xl font-bold text-foreground mb-4">Meet Our Founders</h2>
-              <p className="text-muted-foreground text-lg">
-                The visionary leaders behind Nexora LLP
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-12 px-4 sm:px-0">
-              {founders.map((founder, index) => (
-                <Card
-                  key={index}
-                  className="bg-card border-border hover:border-blue-200 dark:hover:border-blue-800 transition-all duration-300 group"
-                >
-                  <CardContent className="p-8 text-center">
-                    <img
-                      src={founder.image || "/placeholder.svg"}
-                      alt={founder.name}
-                      className="w-32 h-32 rounded-full mx-auto mb-6 object-cover border-4 border-blue-100 dark:border-blue-900"
-                      loading="lazy"
-                    />
-                    <h3 className="text-2xl font-semibold text-foreground mb-2">{founder.name}</h3>
-                    <p className="text-blue-600 dark:text-blue-400 font-medium text-lg">{founder.role}</p>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </section>
+       
 
         {/* Contact Section */}
         <section className="py-20 bg-muted/30">
